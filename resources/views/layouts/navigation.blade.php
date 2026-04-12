@@ -18,7 +18,7 @@
                 <div class="shrink-0 flex items-center">
                     <a href="{{ $user ? route($dashboardRoute) : url('/') }}" class="flex items-center gap-2 no-underline">
                         <!-- Custom Icon or Application Logo -->
-                        <img src="{{ asset('image/logo.png') }}" class="h-10 w-auto" alt="DIGITAKA">
+                        <img src="{{ asset('image/logoteks.png') }}" class="h-10 w-auto" alt="DIGITAKA">
                     </a>
                 </div>
 

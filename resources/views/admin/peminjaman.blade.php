@@ -3,16 +3,28 @@
 @section('content')
 
 <style>
-/* CSS dari halaman dashboard agar menyatu */
+/* RESET DASAR */
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #f1f5f9; /* biar soft */
+    font-family: sans-serif;
+}
+
+/* SIDEBAR */
 .sidebar {
     width: 260px;
     height: 100vh;
     position: fixed;
+    top: 0;
+    left: 0;
     background: #1e3a8a;
     color: white;
     overflow-y: auto;
+    z-index: 1000;
 }
 
+/* SCROLLBAR SIDEBAR */
 .sidebar::-webkit-scrollbar {
     width: 6px;
 }
@@ -21,6 +33,7 @@
     border-radius: 10px;
 }
 
+/* LOGO */
 .logo-box {
     width: 45px;
     height: 45px;
@@ -31,6 +44,7 @@
     justify-content: center;
 }
 
+/* MENU SIDEBAR */
 .sidebar a {
     display: flex;
     align-items: center;
@@ -42,18 +56,39 @@
     font-size: 15px;
     font-weight: 500;
     gap: 12px;
+    transition: 0.2s;
 }
 
-.sidebar a.active, .sidebar a:hover {
+.sidebar a.active,
+.sidebar a:hover {
     background: #2563eb;
     color: white;
 }
 
+/* CONTENT */
 .content {
     margin-left: 260px;
+    min-height: 100vh;
+    padding: 20px;
 }
 
-/* CSS Khusus Halaman Peminjaman */
+/* JIKA ADA NAVBAR ATAS (optional) */
+.navbar-custom {
+    position: fixed;
+    top: 0;
+    left: 260px;
+    right: 0;
+    height: 70px;
+    background: #1e3a8a;
+    z-index: 999;
+}
+
+/* Kalau pakai navbar, aktifkan ini */
+.content.with-navbar {
+    margin-top: 70px;
+}
+
+/* CARD / WRAPPER */
 .table-wrapper {
     background: white;
     border-radius: 12px;
@@ -61,6 +96,7 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
+/* BUTTON */
 .btn-primary-custom {
     background-color: #1e3a8a;
     color: white;
@@ -74,16 +110,10 @@
 
 <div class="d-flex w-100">
 
-    <!-- 🔵 SIDEBAR -->
+    <!-- SIDEBAR -->
     <div class="sidebar py-4 d-flex flex-column">
-        <div class="d-flex align-items-center px-4 mb-4 pb-3 border-bottom border-primary border-opacity-25">
-            <div class="logo-box me-3 shadow-sm">
-                <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-            </div>
-            <div>
-                <h5 class="mb-0 fw-bold fs-5">Perpustakaan</h5>
-                <small class="text-white-50" style="font-size: 13px;">Admin Panel</small>
-            </div>
+        <div class="d-flex align-items-center justify-content-center px-4 mb-4 pb-3 border-bottom border-primary border-opacity-25">
+            <img src="{{ asset('image/logoteks.png') }}" alt="Digitaka" style="max-width: 100%; height: auto; max-height: 50px;">
         </div>
 
         <div class="flex-grow-1 mt-2">
@@ -109,7 +139,7 @@
             </a>
 
         </div>
-        
+
         <div class="px-3 mt-auto mb-2">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
@@ -120,6 +150,7 @@
             </form>
         </div>
     </div>
+
 
     <!-- 🔶 CONTENT -->
     <div class="content p-4 w-100 pb-5" style="background-color: #f8fafc; min-height: 100vh;">
@@ -211,7 +242,7 @@
                                         </div>
                                         <div class="modal-body px-4 pt-1">
                                             <p class="text-muted mb-4" style="font-size: 14px;">Ubah rincian transaksi atau tandai sudah dikembalikan</p>
-                                            
+
                                             <div class="mb-3">
                                                 <label class="form-label" style="font-size: 14px; color: #334155;">Pilih Buku <span class="text-danger">*</span></label>
                                                 <select name="book_id" class="form-select" required>
@@ -228,7 +259,7 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            
+
                                             <div class="row">
                                                 <div class="col-md-6 mb-3">
                                                     <label class="form-label" style="font-size: 14px; color: #334155;">Tanggal Pinjam <span class="text-danger">*</span></label>
@@ -260,7 +291,7 @@
                     </tbody>
                 </table>
             </div>
-            
+
         </div>
     </div>
 </div>
@@ -277,7 +308,7 @@
                 </div>
                 <div class="modal-body px-4 pt-1">
                     <p class="text-muted mb-4" style="font-size: 14px;">Catat transaksi peminjaman buku oleh anggota perpustakaan</p>
-                    
+
                     <div class="mb-3">
                         <label class="form-label" style="font-size: 14px; color: #334155;">Pilih Buku <span class="text-danger">*</span></label>
                         <select name="book_id" class="form-select" required>

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" href="{{ asset('image/favicon.png') }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
@@ -24,7 +25,9 @@
 
         <!-- ✅ Navigation (AMAN) -->
         @auth
-            @include('layouts.navigation')
+            @if(Auth::user()->role !== 'admin')
+                @include('layouts.navigation')
+            @endif
         @endauth
 
         <!-- Page Heading -->

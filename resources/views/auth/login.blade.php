@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Login - Digitaka</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="{{ asset('image/favicon.png') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -58,9 +59,9 @@
     <div class="text-center text-white mb-4">
 
         <!-- Logo -->
-        <img src="{{ asset('image/logo.png') }}"
+        <img src="{{ asset('image/logoteks.png') }}"
              alt="Logo Digitaka"
-             width="130"
+             width="200"
              class="mb-3">
 
         <h4>Perpustakaan digital, layanan anda</h4>

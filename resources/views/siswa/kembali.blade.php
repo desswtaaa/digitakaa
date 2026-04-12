@@ -58,8 +58,8 @@
                 @php
                     $isTerlambat = \Carbon\Carbon::parse($transaksi->tanggal_kembali)->isPast();
                     $hariTerlambat = $isTerlambat ? \Carbon\Carbon::parse($transaksi->tanggal_kembali)->diffInDays(\Carbon\Carbon::now()) : 0;
-                    // denda Rp 5000 / hari
-                    $denda = $hariTerlambat * 5000;
+                    // denda Rp 1000 / hari
+                    $denda = $hariTerlambat * 1000;
                 @endphp
 
                 <div class="border rounded-xl p-5 bg-white relative overflow-hidden shadow-sm transition
