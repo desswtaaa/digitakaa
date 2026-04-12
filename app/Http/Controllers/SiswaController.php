@@ -27,6 +27,24 @@ class SiswaController extends Controller
         return view('siswa.pinjam', compact('books', 'categories'));
     }
 
+    // 🔹 Proses Pinjam Buku
+    public function storePinjam(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'book_id' => 'required',
+        ]);
+
+        Peminjaman::create([
+            'user_id' => Auth::id(),
+            'book_id' => $request->book_id,
+            'tanggal_pinjam' => \Carbon\Carbon::now()->format('Y-m-d'),
+            'tanggal_kembali' => \Carbon\Carbon::now()->addDays(7)->format('Y-m-d'),
+            'status' => 'dipinjam',
+        ]);
+
+        return redirect()->route('siswa.riwayat')->with('success', 'Pengajuan peminjaman berhasil! Silakan ambil ambil buku di perpustakaan.');
+    }
+
     // 🔹 Halaman Kembalikan Buku
     public function kembali()
     {
@@ -46,5 +64,19 @@ class SiswaController extends Controller
             ->get();
 
         return view('siswa.riwayat', compact('riwayat'));
+    }
+
+    // 🔹 Proses Kembalikan Buku
+    public function storeKembali($id)
+    {
+        $peminjaman = Peminjaman::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $peminjaman->update([
+            'status' => 'dikembalikan'
+        ]);
+
+        return back()->with('success', 'Buku berhasil dikembalikan!');
     }
 }

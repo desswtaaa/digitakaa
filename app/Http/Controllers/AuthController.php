@@ -9,7 +9,7 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('login');
+        return view('auth.login');
     }
 
 public function login(Request $request)
@@ -34,7 +34,6 @@ public function login(Request $request)
         if ($user->role === 'admin') {
             return redirect()->route('admin.dashboard');
         }
-
         return redirect()->route('siswa.dashboard');
     }
 

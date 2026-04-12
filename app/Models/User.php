@@ -20,6 +20,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'nisn',
     ];
 
     /**
@@ -45,7 +47,12 @@ class User extends Authenticatable
         ];
     }
     public function borrows()
-{
-    return $this->hasMany(Borrows::class);
-}
+    {
+        return $this->hasMany(Peminjaman::class);
+    }
+
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
 }

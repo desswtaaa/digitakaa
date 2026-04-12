@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\Peminjaman;
 class Book extends Model
 {
     protected $fillable = [
@@ -25,6 +25,6 @@ class Book extends Model
     // Relasi ke Peminjaman
     public function peminjamans()
     {
-        return $this->hasMany(borrows::class);
+        return $this->hasMany(Peminjaman::class);
     }
 }

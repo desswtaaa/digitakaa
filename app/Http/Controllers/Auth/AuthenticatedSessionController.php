@@ -28,7 +28,18 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/dashboard');
+        // 🔥 Ambil user login
+        $user = Auth::user();
+
+        // 🔥 Redirect berdasarkan role
+        if ($user->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        } elseif ($user->role === 'siswa') {
+            return redirect()->route('siswa.dashboard');
+        }
+
+        // fallback
+        return redirect('/dashboard');
     }
 
     /**

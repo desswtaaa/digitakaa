@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Peminjaman extends Model
 {
+    protected $table = 'borrows';
+
     protected $fillable = [
         'user_id',
         'book_id',
