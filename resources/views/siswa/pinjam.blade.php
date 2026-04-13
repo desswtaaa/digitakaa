@@ -63,6 +63,13 @@
                 </div>
             </div>
 
+            @if(session('error'))
+            <div class="bg-red-50 border border-red-200 text-red-600 rounded-xl p-4 mb-8 flex items-center gap-3">
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <div class="font-medium">{{ session('error') }}</div>
+            </div>
+            @endif
+
             <!-- Form Pinjam -->
             <form action="" method="POST">
                 @csrf
@@ -73,7 +80,9 @@
                     <select name="book_id" class="w-full px-4 py-3 border border-gray-200 rounded-lg text-gray-700 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white shadow-sm" required>
                         <option value="" disabled selected>Pilih buku yang ingin dipinjam</option>
                         @foreach($books as $book)
-                            <option value="{{ $book->id }}">{{ $book->judul }}</option>
+                            <option value="{{ $book->id }}" {{ $book->stok < 1 ? 'disabled' : '' }}>
+                                {{ $book->judul }} {{ $book->stok < 1 ? '(Habis)' : '- Sisa: ' . $book->stok }}
+                            </option>
                         @endforeach
                     </select>
                 </div>

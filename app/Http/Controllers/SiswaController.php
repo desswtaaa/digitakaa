@@ -34,6 +34,13 @@ class SiswaController extends Controller
             'book_id' => 'required',
         ]);
 
+        $book = \App\Models\Book::findOrFail($request->book_id);
+        if ($book->stok < 1) {
+            return back()->with('error', 'Gagal meminjam: Stok buku habis!');
+        }
+
+        $book->decrement('stok');
+
         Peminjaman::create([
             'user_id' => Auth::id(),
             'book_id' => $request->book_id,
@@ -76,6 +83,10 @@ class SiswaController extends Controller
         $peminjaman->update([
             'status' => 'dikembalikan'
         ]);
+
+        if ($peminjaman->book_id) {
+            \App\Models\Book::where('id', $peminjaman->book_id)->increment('stok');
+        }
 
         return back()->with('success', 'Buku berhasil dikembalikan!');
     }

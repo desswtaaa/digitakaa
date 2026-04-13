@@ -214,9 +214,15 @@ class AdminController extends Controller
             'tanggal_kembali' => 'required|date|after_or_equal:tanggal_pinjam',
         ]);
 
+        $book = Book::findOrFail($request->book_id);
+        if ($book->stok < 1) {
+            return back()->with('error', 'Gagal meminjam: Stok buku habis!');
+        }
+
         $data = $request->all();
         $data['status'] = $data['status'] ?? 'dipinjam';
 
+        $book->decrement('stok');
         Peminjaman::create($data);
 
         return redirect()->route('admin.peminjaman')->with('success', 'Transaksi peminjaman berhasil ditambahkan!');
@@ -233,7 +239,15 @@ class AdminController extends Controller
         ]);
 
         $peminjaman = Peminjaman::findOrFail($id);
+        $oldStatus = $peminjaman->status;
+
         $peminjaman->update($request->all());
+
+        if ($oldStatus == 'dipinjam' && $request->status == 'dikembalikan') {
+            Book::where('id', $peminjaman->book_id)->increment('stok');
+        } elseif ($oldStatus == 'dikembalikan' && $request->status == 'dipinjam') {
+            Book::where('id', $peminjaman->book_id)->decrement('stok');
+        }
 
         return redirect()->route('admin.peminjaman')->with('success', 'Transaksi peminjaman berhasil diperbarui!');
     }
@@ -241,6 +255,9 @@ class AdminController extends Controller
     public function destroyPeminjaman($id)
     {
         $peminjaman = Peminjaman::findOrFail($id);
+        if ($peminjaman->status == 'dipinjam') {
+            Book::where('id', $peminjaman->book_id)->increment('stok');
+        }
         $peminjaman->delete();
 
         return redirect()->route('admin.peminjaman')->with('success', 'Transaksi peminjaman berhasil dihapus!');
